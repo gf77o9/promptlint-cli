@@ -70,6 +70,11 @@ class RuleTest(unittest.TestCase):
     def test_clean_file_has_no_findings(self):
         self.assertEqual(lint(CLEAN, max_tokens=800), [])
 
+    def test_findings_sorted_by_line(self):
+        text = "# T\n\n" + "z" * 40 + "\n\n## A\n\n## A\n"
+        findings = lint(text, max_line=20)
+        self.assertEqual([f.line for f in findings], sorted(f.line for f in findings))
+
 
 class CliTest(unittest.TestCase):
     def write_prompt(self, text):
